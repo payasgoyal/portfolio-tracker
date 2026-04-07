@@ -1,0 +1,11 @@
+{
+  "buildCommand": "cd frontend && npm install && npm run build && cd ../backend && npm install && npm run build",
+  "outputDirectory": "frontend/dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "functions": {
+    "api/index.ts": { "maxDuration": 30 }
+  }
+}
